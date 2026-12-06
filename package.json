@@ -1,0 +1,19 @@
+{
+  "name": "ts-server-handy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Containerized TypeScript server for front-end and back-end development",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:debug": "tsx watch --inspect=0.0.0.0:9229 src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,19 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    command: npm run dev:debug
+    environment:
+      PORT: 3001
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+    init: true
+
+volumes:
+  node_modules:
