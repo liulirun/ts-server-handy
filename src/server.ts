@@ -1,24 +1,22 @@
 import { createServer } from "node:http";
+import { createServer as createViteServer } from "vite";
 
 const port = Number(process.env.PORT ?? 3001);
+let visits = 0;
 
-const server = createServer((request, response) => {
-  response.setHeader("Content-Type", "application/json; charset=utf-8");
+const start = async (): Promise<void> => {
+  const vite = await createViteServer({ server: { middlewareMode: true }, appType: "spa" });
+  const server = createServer((request, response) => {
+    if (request.url === "/api/count") {
+      visits += 1;
+      response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ count: visits }));
+      return;
+    }
+    vite.middlewares(request, response, (error?: unknown) => { if (error) response.destroy(error as Error); });
+  });
+  server.listen(port, "0.0.0.0", () => console.log(`Server listening at http://localhost:${port}`));
+  process.on("SIGTERM", async () => { await vite.close(); server.close(() => process.exit(0)); });
+};
 
-  if (request.url === "/" || request.url === "/health") {
-    response.statusCode = 200;
-    response.end(JSON.stringify({ ok: true, service: "ts-server-handy" }));
-    return;
-  }
-
-  response.statusCode = 404;
-  response.end(JSON.stringify({ error: "Not found" }));
-});
-
-server.listen(port, "0.0.0.0", () => {
-  console.log(`Server listening at http://localhost:${port}`);
-});
-
-process.on("SIGTERM", () => {
-  server.close(() => process.exit(0));
-});
+start().catch((error) => { console.error(error); process.exit(1); });
