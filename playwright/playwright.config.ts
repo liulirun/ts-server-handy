@@ -4,10 +4,10 @@ export default defineConfig({
   reporter: [["list"], ["html", { outputFolder: "../playwright-report", open: "never" }]],
   use: { baseURL: "http://127.0.0.1:3001", trace: "on-first-retry" },
   webServer: {
-    command: "docker compose up --build",
+    // command: "docker compose up --build",
     url: "http://127.0.0.1:3001",
     reuseExistingServer: true,
-    timeout: 120_000,
+    timeout: 20_000,
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

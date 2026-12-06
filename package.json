@@ -13,26 +13,27 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test --config=playwright/playwright.config.ts",
-    "test:e2e:report": "playwright show-report playwright-report"
+    "test:e2e:report": "playwright show-report playwright-report",
+    "test:e2e:ui": "playwright test --config=playwright/playwright.config.ts --ui --ui-host=0.0.0.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "dependencies": {
-    "@types/node": "^22.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7",
-    "vite": "^8.4.1",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
-    "prettier": "^3.5.3"
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

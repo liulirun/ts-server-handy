@@ -4,12 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     working_dir: /workspace
-    command: npm run dev:debug
+    command: ["/bin/bash", "-lc", "npm run dev:debug"]
     environment:
       PORT: 3001
       CHOKIDAR_USEPOLLING: "true"
     ports:
       - "3001:3001"
+      - "9323:9323"
     volumes:
       - .:/workspace
       - node_modules:/workspace/node_modules

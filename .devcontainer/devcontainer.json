@@ -4,9 +4,10 @@
   "service": "server",
   "workspaceFolder": "/workspace",
   "shutdownAction": "stopCompose",
-  "forwardPorts": [3001, 9229],
+  "forwardPorts": [3001, 9229, 9323],
   "remoteUser": "node",
-  "postCreateCommand": "npm install && npx playwright install --with-deps chromium",
+  "containerEnv": { "SHELL": "/bin/bash" },
+  "postCreateCommand": "echo 'Dependencies and Playwright are installed in the image.'",
   "customizations": {
     "vscode": {
       "extensions": ["ms-vscode.js-debug", "esbenp.prettier-vscode", "dbaeumer.vscode-eslint"],
