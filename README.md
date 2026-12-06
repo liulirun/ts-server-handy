@@ -9,6 +9,8 @@ This project runs a local TypeScript server on **http://localhost:3001**. Source
 
 The dev container is Linux-based (`node:22-bookworm`) and includes the Prettier extension. Formatting runs automatically on save, or use `npm run format`.
 
+After opening the folder, run **Dev Containers: Reopen in Container**. Use the VS Code integrated terminal inside the container rather than Docker Desktop's Exec terminal for normal development; it provides a full Bash terminal with history, Ctrl+C, and paste support. The TypeScript language service is configured to use `/workspace/node_modules`, so imports such as `react` and `@playwright/test` resolve from the container.
+
 ## Start quickly
 
 ```bash

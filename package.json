@@ -11,7 +11,9 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test --config=playwright/playwright.config.ts",
+    "test:e2e:report": "playwright show-report playwright-report"
   },
   "engines": {
     "node": ">=22"
