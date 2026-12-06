@@ -13,10 +13,18 @@ const start = async (): Promise<void> => {
       response.end(JSON.stringify({ count: visits }));
       return;
     }
-    vite.middlewares(request, response, (error?: unknown) => { if (error) response.destroy(error as Error); });
+    vite.middlewares(request, response, (error?: unknown) => {
+      if (error) response.destroy(error as Error);
+    });
   });
   server.listen(port, "0.0.0.0", () => console.log(`Server listening at http://localhost:${port}`));
-  process.on("SIGTERM", async () => { await vite.close(); server.close(() => process.exit(0)); });
+  process.on("SIGTERM", async () => {
+    await vite.close();
+    server.close(() => process.exit(0));
+  });
 };
 
-start().catch((error) => { console.error(error); process.exit(1); });
+start().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

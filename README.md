@@ -1,11 +1,13 @@
 # TypeScript server in a dev container
 
-This project runs a local TypeScript server on **http://localhost:3001**. Source is mounted into the container, while `node_modules` stays in a Docker volume.
+This project runs a local TypeScript server on **http://localhost:3001**. Source is mounted into the container, while `node_modules` stays in a Docker volume. Do not run `npm install` on Windows; run it from the dev container.
 
 ## Requirements
 
 - Docker Desktop with Compose
 - VS Code with the Dev Containers extension (recommended for F5 debugging)
+
+The dev container is Linux-based (`node:22-bookworm`) and includes the Prettier extension. Formatting runs automatically on save, or use `npm run format`.
 
 ## Start quickly
 
